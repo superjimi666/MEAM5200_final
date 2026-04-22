@@ -1,26 +1,34 @@
 <?xml version="1.0"?>
 <launch>
 
-  <!-- LAZY SUSAN TURNTABLE -->
-
-  <arg name="table_height" default=".2" />
   <arg name="control_delay" default="5"/>
 
-  <param name="robot_description" command="$(find xacro)/xacro $(find meam520_labs)/urdf/turntable.xacro" />
+  <arg name="table_x" default="0.0" />
+  <arg name="table_y" default="0.0" />
+  <arg name="table_z" default="0.2" />
+  <arg name="table_roll" default="0.0" />
+  <arg name="table_pitch" default="0.0" />
+  <arg name="table_yaw" default="0.0" />
 
-  <rosparam command="load" file="$(find meam520_labs)/config/turntable_controller.yaml" />
+  <arg name="table_radius" default="0.3048" />
+  <arg name="table_height_urdf" default="0.02" />
 
-  <!-- Spawn a turntable into Gazebo -->
-  <node name="spawn_table" pkg="gazebo_ros" type="spawn_model" args="-param robot_description -urdf -model turntable
-  -x 0 -y 0 -z $(arg table_height)
-  -R 0 -P 0 -Y 0
-  -robot_namespace turntable
-  " />
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find meam520_labs)/urdf/turntable.xacro radius:=$(arg table_radius) total_height:=$(arg table_height_urdf)" />
 
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen" />
+  <rosparam command="load"
+            file="$(find meam520_labs)/config/turntable_controller.yaml" />
 
-  <node name="turntable_controller_spawner" pkg="controller_manager" type="spawner"
-    output="screen" respawn="false" args="turntable/turntable_controller"
-    launch-prefix="bash -c 'sleep $(arg control_delay); $0 $@' " />
+  <node name="robot_state_publisher"
+        pkg="robot_state_publisher"
+        type="robot_state_publisher"
+        output="screen" />
 
+  <node name="turntable_controller_spawner"
+        pkg="controller_manager"
+        type="spawner"
+        output="screen"
+        respawn="false"
+        args="turntable/turntable_controller"
+        launch-prefix="bash -c 'sleep $(arg control_delay); $0 $@' " />
 </launch>

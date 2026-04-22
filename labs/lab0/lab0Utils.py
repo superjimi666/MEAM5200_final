@@ -11,8 +11,8 @@ def linear_solver(A, b):
     Returns:
         x: 0xn numpy array
     """
-    # Insert student code here
-    return b
+    x= np.linalg.solve(A,b)
+    return x
 
 
 def angle_solver(v1, v2):
@@ -25,8 +25,11 @@ def angle_solver(v1, v2):
     Returns:
         theta = scalar >= 0 = angle in radians
     """
-    # Insert student code here
-    return 0
+    dp=np.dot(v1, v2)
+    norm1= np.linalg.norm(v1)
+    norm2= np.linalg.norm(v2)
+    theta = np.arccos(dp/(norm1*norm2))
+    return theta
 
 
 def linear_euler_integration(A, x0, dt, nSteps):
@@ -42,8 +45,11 @@ def linear_euler_integration(A, x0, dt, nSteps):
     Returns:
         x: state after nSteps time steps (np array)
     """
-    # Insert student code here
-    return x0
+    x=x0.copy()
+    i=0
+    for i in range(nSteps):
+        x = x + dt *(A @ x)
+    return x
 
 
 if __name__ == '__main__':

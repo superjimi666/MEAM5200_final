@@ -26,6 +26,24 @@ q = arm.neutral_position()
 arm.safe_move_to_position(q)
 arm.open_gripper()
 
-q = np.array([0,-1 ,0,-2,0,1,1]) # TODO: try changing this!
+# q = np.array([-2, -1, -2, -3,-2, 0, -2 ])
+# arm.safe_move_to_position(q)
+# rospy.sleep(1.0)
+
+# q = np.array([-2, -1, -2, -3,-1,1,-1 ])
+# arm.safe_move_to_position(q)
+# rospy.sleep(1.0)
+
+# q = np.array([-1, 0, -1, -3,-1,1,-1 ])
+# arm.safe_move_to_position(q)
+# rospy.sleep(1.0)
+
+q = np.array([1, 1, 1, -1,1,1,1 ])
 arm.safe_move_to_position(q)
+rospy.sleep(1.0)
+
+
 arm.close_gripper()
+
+print(arm.joint_limits())
+print(arm.get_positions())

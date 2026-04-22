@@ -5,7 +5,10 @@
 <!-- =================================================================================== -->
 <robot name="panda" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- If using a different frame with ${connected_to} param, make sure 'world' frame exists in the TF tree -->
+  <xacro:arg name="arm_id" default="panda"/>
   <xacro:property name="M_PI" value="3.1415926535897931" />
+  <!-- Include custom fingertip macro -->
+  <xacro:include filename="$(find meam520_labs)/urdf/finger.xacro"/>
   <joint name="panda_hand_joint" type="fixed">
     <parent link="panda_link8"/>
     <child link="panda_hand"/>
@@ -81,6 +84,17 @@
     <dynamics damping="500.0" friction="0.0"/>
     <mimic joint="panda_finger_joint1"/>
   </joint>
+  
+  <!-- Custom fingertip on left Franka finger -->
+  <xacro:custom_finger prefix="left_" parent="panda_leftfinger" mesh_scale="-1 1 1">
+    <origin xyz="0 0.013 0.05" rpy="0 0 -${pi/2}"/>
+  </xacro:custom_finger>
+
+  <!-- Custom fingertip on right Franka finger -->
+  <xacro:custom_finger prefix="right_" parent="panda_rightfinger" mesh_scale="1 1 1">
+    <origin xyz="0 -0.013 0.05" rpy="0 0 -${pi/2}"/>
+  </xacro:custom_finger>
+
   <link name="world"/>
   <joint name="panda_to_world" type="fixed">
     <parent link="world"/>
@@ -570,7 +584,7 @@
   </gazebo>
   <gazebo>
     <plugin filename="libpanda_gazebo_ros_control.so" name="panda_ros_control">
-      <robotNamespace/>
+      <robotNamespace>$(arg arm_id)</robotNamespace>
       <robotSimType>panda_gazebo/PandaRobotHWSim</robotSimType>
       <controlPeriod>0.001</controlPeriod>
       <eStopTopic>sim_estop</eStopTopic>

@@ -12,8 +12,10 @@
       </actuator>
     </transmission>
 
-    <xacro:property name="base_radius" value="0.3048" />
-    <xacro:property name="total_height" value="0.02" />
+    <xacro:arg name="radius" default="0.3048"/>
+    <xacro:arg name="total_height" default="0.02"/>
+    <xacro:property name="base_radius" value="$(arg radius)"/>
+    <xacro:property name="total_height" value="$(arg total_height)"/>`
 
     <link name="world"></link>
     <link name="base">

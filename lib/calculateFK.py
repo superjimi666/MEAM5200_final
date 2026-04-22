@@ -1,78 +1,121 @@
 import numpy as np
 from math import pi
 
+
+def dh(a, alpha, d, theta):
+    return np.array([
+        [np.cos(theta), -np.sin(theta)*np.cos(alpha),  np.sin(theta)*np.sin(alpha), a*np.cos(theta)],
+        [np.sin(theta),  np.cos(theta)*np.cos(alpha), -np.cos(theta)*np.sin(alpha), a*np.sin(theta)],
+        [0,              np.sin(alpha),               np.cos(alpha),               d],
+        [0,              0,                           0,                           1]
+    ])
+
+
 class FK():
 
     def __init__(self):
-
-        # TODO: you may want to define geometric parameters here that will be
-        # useful in computing the forward kinematics. The data you will need
-        # is provided in the lab handout
-
         pass
+
 
     def forward(self, q):
         """
         INPUT:
-        q - 1x7 vector of joint angles [q0, q1, q2, q3, q4, q5, q6]
+        q - 1x7 vector of joint angles [q1,...,q7]
 
         OUTPUTS:
-        jointPositions -8 x 3 matrix, where each row corresponds to a rotational joint of the robot or end effector
-                  Each row contains the [x,y,z] coordinates in the world frame of the respective joint's center in meters.
-                  The base of the robot is located at [0,0,0].
-        T0e       - a 4 x 4 homogeneous transformation matrix,
-                  representing the end effector frame expressed in the
-                  world frame
+        jointPositions - (7x3) matrix of joint positions (real joint positons)
+        T0e - (4x4) end effector pose
         """
 
-        # Your Lab 1 code starts here
+        theta1, theta2, theta3, theta4, theta5, theta6, theta7 = q
 
-        jointPositions = np.zeros((8,3))
-        T0e = np.identity(4)
+        # dh chain
+        A = []
+        A.append(dh(0,       0,        0.141, 0))
+        A.append(dh(0,      -np.pi/2,  0.192, theta1))
+        A.append(dh(0,       np.pi/2,  0,     theta2))
+        A.append(dh(0.0825,  np.pi/2,  0.316, theta3))
+        A.append(dh(0.0825,  np.pi/2,  0,     theta4 + pi))
+        A.append(dh(0,      -np.pi/2,  0.384, theta5))
+        A.append(dh(0.088,   np.pi/2,  0,     theta6 - pi))
+        A.append(dh(0,       0,        0.210, theta7 - pi/4))
 
-        # Your code ends here
+        # forward kinematics
+        T = np.eye(4)
+
+        joint_positions = []
+
+        # world frame
+        joint_positions.append(T[0:3, 3])
+
+        # real joints
+        for i in range(len(A)):
+            T = T @ A[i]
+            joint_positions.append(T[0:3, 3])
+
+        jointPositions = np.array(joint_positions)
+
+        # delete world frame
+        jointPositions = jointPositions[1:]
+
+        # joint3, index2, z + 0.195
+        jointPositions[2, 2] += 0.195
+
+        # joint5, index4, x + 0.0825
+        jointPositions[4, 0] += 0.0825
+
+        # joint6, index5, y + 0.015
+        jointPositions[5, 1] += 0.015
+
+        # joint7, index6, z - 0.051
+        jointPositions[6, 2] -= 0.051
+
+        # homogeneous transformation matrix
+        T0e = T
+
+        # delete floating errors
+        jointPositions[np.abs(jointPositions) < 1e-10] = 0
+        T0e[np.abs(T0e) < 1e-10] = 0
 
         return jointPositions, T0e
 
-    # feel free to define additional helper methods to modularize your solution for lab 1
 
-    
-    # This code is for Lab 2, you can ignore it ofr Lab 1
-    def get_axis_of_rotation(self, q):
-        """
-        INPUT:
-        q - 1x7 vector of joint angles [q0, q1, q2, q3, q4, q5, q6]
-
-        OUTPUTS:
-        axis_of_rotation_list: - 3x7 np array of unit vectors describing the axis of rotation for each joint in the
-                                 world frame
-
-        """
-        # STUDENT CODE HERE: This is a function needed by lab 2
-
-        return()
-    
     def compute_Ai(self, q):
         """
-        INPUT:
-        q - 1x7 vector of joint angles [q0, q1, q2, q3, q4, q5, q6]
-
-        OUTPUTS:
-        Ai: - 4x4 list of np array of homogenous transformations describing the FK of the robot. Transformations are not
-              necessarily located at the joint locations
+        every DH transformation（used for Jacobian）
         """
-        # STUDENT CODE HERE: This is a function needed by lab 2
 
-        return()
-    
+        theta1, theta2, theta3, theta4, theta5, theta6, theta7 = q
+
+        A = []
+        A.append(dh(0,       0,        0.141, 0))
+        A.append(dh(0,      -np.pi/2,  0.192, theta1))
+        A.append(dh(0,       np.pi/2,  0,     theta2))
+        A.append(dh(0.0825,  np.pi/2,  0.316, theta3))
+        A.append(dh(0.0825,  np.pi/2,  0,     theta4 + pi))
+        A.append(dh(0,      -np.pi/2,  0.384, theta5))
+        A.append(dh(0.088,   np.pi/2,  0,     theta6 - pi))
+        A.append(dh(0,       0,        0.210, theta7 - pi/4))
+
+        for i in range(len(A)):
+            A[i][np.abs(A[i]) < 1e-10] = 0
+            A[i][np.abs(A[i] - 1) < 1e-10] = 1
+            A[i][np.abs(A[i] + 1) < 1e-10] = -1
+
+        return A
+
+
 if __name__ == "__main__":
 
     fk = FK()
 
-    # matches figure in the handout
-    q = np.array([0,0,0,-pi/2,0,pi/2,pi/4])
+    q = np.array([0, 0, 0, -pi/2, 0, pi/2, pi/4])
 
     joint_positions, T0e = fk.forward(q)
-    
-    print("Joint Positions:\n",joint_positions)
-    print("End Effector Pose:\n",T0e)
+    A= fk.compute_Ai(q)
+
+    print("Joint Positions:\n", joint_positions)
+    print("End Effector Pose:\n", T0e)
+    print("A list:")
+    for Ai in A:
+        print(Ai)

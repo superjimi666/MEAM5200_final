@@ -134,10 +134,30 @@ class JacobianDemo:
         Rdes = 3x3 np array of target end effector orientation in the world frame
         ang_vdes = 0x3 np array of target end effector orientation velocity in the rotation vector representation in the world frame
         """
-        # TODO: Implement linear and orientation components of this trajectory
-        # Test extensively in simulation before your robot lab!
+        # position
+        xdes = JacobianDemo.x0 + np.array([
+            rx * np.sin(fx * t),
+            ry * np.sin(fy * t),
+            0
+        ])
 
-        ## END STUDENT CODE
+        # velocity (derivative)
+        vdes = np.array([
+            rx * fx * np.cos(fx * t),
+            ry * fy * np.cos(fy * t),
+            0
+        ])
+
+        # ===== orientation =====
+
+        ang = (np.pi / 6.0) * np.sin(fx * t)
+        r = ang * np.array([0.0, 0.0, 1.0])
+        Rdes = rotvec_to_matrix(r)
+
+        # angular velocity
+        ang_v = (np.pi / 6.0) * fx * np.cos(fx * t)
+        ang_vdes = ang_v * np.array([0.0, 0.0, 1.0])
+
         return Rdes, ang_vdes, xdes, vdes
 
     ###################

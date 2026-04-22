@@ -1,0 +1,201 @@
+<robot name="dispenser">
+<link name="part_1">
+<visual>
+<origin xyz="6.93889e-18 -6.93889e-18 0" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_1.stl"/>
+</geometry>
+<material name="part_1_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision name="base_contact">
+  <origin xyz="0 0 0.005" rpy="0 0 0"/>
+  <geometry>
+    <box size="0.15 0.15 0.01"/>
+  </geometry>
+</collision>
+<collision>
+<origin xyz="6.93889e-18 -6.93889e-18 0" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_1.stl"/>
+</geometry>
+<material name="part_1_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<visual>
+<origin xyz="0 -1.38778e-17 0" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_3.stl"/>
+</geometry>
+<material name="part_3_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="0 -1.38778e-17 0" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_3.stl"/>
+</geometry>
+<material name="part_3_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<visual>
+<origin xyz="-3.06665e-16 -7.00109e-17 -1.15186e-15" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_4.stl"/>
+</geometry>
+<material name="part_4_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="-3.06665e-16 -7.00109e-17 -1.15186e-15" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_4.stl"/>
+</geometry>
+<material name="part_4_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<visual>
+<origin xyz="1.38778e-17 -2.77556e-17 3.88578e-16" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_2.stl"/>
+</geometry>
+<material name="part_2_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="1.38778e-17 -2.77556e-17 3.88578e-16" rpy="0 -0 0" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_2.stl"/>
+</geometry>
+<material name="part_2_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<inertial>
+<origin xyz="-3.31064e-08 0.0265161 0.0117188" rpy="0 0 0"/>
+<mass value="1" />
+<inertia ixx="1" ixy="0"  ixz="0" iyy="1" iyz="0" izz="1" />
+</inertial>
+</link>
+
+<link name="part_5">
+<visual>
+<origin xyz="-0.167 3.55618e-17 -2.77556e-17" rpy="5.97182e-16 -0.785398 -1.5708" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/left_handle.stl"/>
+</geometry>
+<material name="left_handle_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="-0.167 3.55618e-17 -2.77556e-17" rpy="5.97182e-16 -0.785398 -1.5708" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/left_handle.stl"/>
+</geometry>
+<material name="left_handle_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<visual>
+<origin xyz="-0.0825 -0.110989 0.0869741" rpy="-2.80576e-42 -7.84901e-16 -1.14391e-15" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/platform.stl"/>
+</geometry>
+<material name="platform_material">
+<color rgba="0.901961 0.901961 0.901961 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="-0.0825 -0.110989 0.0869741" rpy="-2.80576e-42 -7.84901e-16 -1.14391e-15" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/platform.stl"/>
+</geometry>
+<material name="platform_material">
+<color rgba="0.901961 0.901961 0.901961 1.0"/>
+</material>
+</collision>
+<visual>
+<origin xyz="-0.0825 -0.0075 -0.1465" rpy="1.44891e-70 -0 2.7691e-81" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_5.stl"/>
+</geometry>
+<material name="part_5_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="-0.0825 -0.0075 -0.1465" rpy="1.44891e-70 -0 2.7691e-81" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/part_5.stl"/>
+</geometry>
+<material name="part_5_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<visual>
+<origin xyz="0.02 7.80626e-18 0" rpy="2.01173e-16 -0.785398 -1.5708" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/right_handle.stl"/>
+</geometry>
+<material name="right_handle_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</visual>
+<collision>
+<origin xyz="0.02 7.80626e-18 0" rpy="2.01173e-16 -0.785398 -1.5708" />
+<geometry>
+<mesh filename="package://meam520_labs/meshes/dispenser_final/right_handle.stl"/>
+</geometry>
+<material name="right_handle_material">
+<color rgba="0.917647 0.917647 0.917647 1.0"/>
+</material>
+</collision>
+<inertial>
+<origin xyz="-0.0825 -0.0200895 -0.0219239" rpy="0 0 0"/>
+<mass value="0.0281933" />
+<inertia ixx="1.48278e-05" ixy="2.03342e-85"  ixz="-2.34407e-87" iyy="7.34326e-05" iyz="-8.46512e-07" izz="7.32844e-05" />
+</inertial>
+</link>
+
+<gazebo reference="part_1">
+  <mu1>1000.0</mu1>
+  <mu2>1000.0</mu2>
+  <kp>1e6</kp>
+  <kd>1.0</kd>
+</gazebo>
+
+<gazebo>
+  <plugin name="base_fix" filename="libgazebo_ros_planar_move.so">
+    <commandTopic>disable</commandTopic>
+    <odometryTopic>disable</odometryTopic>
+  </plugin>
+</gazebo>
+
+<joint name="lever" type="revolute">
+<origin xyz="0.0825 0.0075 0.1465" rpy="0 -2.45279e-27 -4.60279e-28" />
+<parent link="part_1" />
+<child link="part_5" />
+<axis xyz="1 0 0"/>
+<limit effort="1" velocity="20" lower="0" upper="1.5708"/>
+  <dynamics damping="0.1" friction="0.05"/>
+</joint>
+
+<gazebo reference="lever">
+  <axis>
+    <dynamics>
+      <spring_stiffness>10.0</spring_stiffness>
+      <spring_reference>0.0</spring_reference>
+      <damping>0.1</damping>
+    </dynamics>
+  </axis>
+</gazebo>
+
+</robot>

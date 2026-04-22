@@ -5,15 +5,41 @@ from lib.calculateFK import FK
 def calcJacobian(q_in):
     """
     Calculate the full Jacobian of the end effector in a given configuration
-    :param q_in: 1 x 7 configuration vector (of joint angles) [q1,q2,q3,q4,q5,q6,q7]
-    :return: J - 6 x 7 matrix representing the Jacobian, where the first three
-    rows correspond to the linear velocity and the last three rows correspond to
-    the angular velocity, expressed in world frame coordinates
     """
 
     J = np.zeros((6, 7))
 
-    ## STUDENT CODE GOES HERE
+    fk = FK()
+    A = fk.compute_Ai(q_in)
+
+    # make T_list
+    T = np.eye(4)
+    T_list = [T]
+
+    for i in range(len(A)):
+        T = T @ A[i]
+        T_list.append(T)
+
+    # End effector position
+    O_n = T_list[8][0:3, 3]
+    #print("ee position:", O_n)
+
+    # Jacobian
+    # joint i use frame i+1 (world frame is frame 0)
+    for i in range(7):
+        T_i = T_list[i + 1]
+
+        Z_i = T_i[0:3, 2]
+        O_i = T_i[0:3, 3]
+
+        Jv = np.cross(Z_i, O_n - O_i)
+        Jw = Z_i
+
+        J[0:3, i] = Jv
+        J[3:6, i] = Jw
+
+    # delete floating errors
+    J[np.abs(J) < 1e-10] = 0
 
     return J
 

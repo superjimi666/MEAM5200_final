@@ -157,6 +157,7 @@ catkin_install_python(PROGRAMS scripts/worldConverter.py
 install(PROGRAMS
    scripts/block_spawner.py
    scripts/getBlockPose.py
+   scripts/scene_model_spawner.py
    DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
@@ -175,11 +176,9 @@ install(PROGRAMS
 # )
 
 ## Mark other files for installation (e.g. launch and bag files, etc.)
-# install(FILES
-#   # myfile1
-#   # myfile2
-#   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
-# )
+install(DIRECTORY config
+  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
+)
 
 #############
 ## Testing ##

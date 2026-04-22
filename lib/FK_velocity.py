@@ -10,8 +10,16 @@ def FK_velocity(q_in, dq):
     velocity - 6 x 1 vector corresponding to the end effector velocities.
     """
 
-    ## STUDENT CODE GOES HERE
+    # Jacobian (6x7)
+    J = calcJacobian(q_in)
 
-    velocity = np.zeros((6, 1))
+    # reshape dq (7x1)
+    dq = dq.reshape((7, 1))
+
+    # forward velocity kinematics
+    velocity = J @ dq   # (6x1)
+
+    # delete floating errors
+    velocity[np.abs(velocity) < 1e-10] = 0
 
     return velocity
